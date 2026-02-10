@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pytest-eval"
+version = "0.1.0"
+description = "LLM testing for humans."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Arif Dogan", email = "arif@dogan.dev" }]
+keywords = ["pytest", "llm", "evaluation", "testing", "ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "pytest>=7.0",
+    "pydantic>=2.0",
+    "httpx>=0.24",
+    "sentence-transformers>=2.0",
+]
+
+[project.entry-points.pytest11]
+pytest_eval = "pytest_eval.plugin"
+
+[project.optional-dependencies]
+openai = ["openai>=1.0"]
+anthropic = ["anthropic>=0.20"]
+litellm = ["litellm>=1.0"]
+safety = ["detoxify>=0.5"]
+all = ["pytest-eval[openai,anthropic,litellm,safety]"]
+dev = [
+    "ruff>=0.4",
+    "mypy>=1.10",
+    "pytest-eval[all]",
+]
+
+[project.urls]
+Homepage = "https://github.com/doganarif/pytest-eval"
+Documentation = "https://github.com/doganarif/pytest-eval"
+Repository = "https://github.com/doganarif/pytest-eval"
+Issues = "https://github.com/doganarif/pytest-eval/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pytest_eval"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+warn_unused_ignores = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
