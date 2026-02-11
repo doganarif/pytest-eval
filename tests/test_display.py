@@ -2,11 +2,9 @@
 
 from __future__ import annotations
 
-import os
-
 from pytest_eval.display import (
-    MetricEvent,
     EvalDisplay,
+    MetricEvent,
     format_metric_line,
     format_summary,
     format_test_detail,
@@ -63,7 +61,9 @@ def test_format_metric_line_pass():
 
 
 def test_format_metric_line_fail():
-    ev = MetricEvent(method="grounded", score=0.42, passed=False, threshold=0.7, detail="unsupported")
+    ev = MetricEvent(
+        method="grounded", score=0.42, passed=False, threshold=0.7, detail="unsupported"
+    )
     line = format_metric_line(ev)
     assert "grounded" in line
     assert "0.42" in line

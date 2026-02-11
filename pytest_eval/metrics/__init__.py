@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any
 
 
 @dataclass
@@ -25,7 +26,9 @@ class Metric:
     _registry: dict[str, Callable[..., MetricResult]] = {}
 
     @classmethod
-    def register(cls, name: str) -> Callable[[Callable[..., MetricResult]], Callable[..., MetricResult]]:
+    def register(
+        cls, name: str
+    ) -> Callable[[Callable[..., MetricResult]], Callable[..., MetricResult]]:
         """Register a custom metric function.
 
         Usage:
@@ -44,8 +47,7 @@ class Metric:
     def get(cls, name: str) -> Callable[..., MetricResult]:
         if name not in cls._registry:
             raise KeyError(
-                f"Metric {name!r} not registered. "
-                f"Available: {list(cls._registry.keys())}"
+                f"Metric {name!r} not registered. Available: {list(cls._registry.keys())}"
             )
         return cls._registry[name]
 

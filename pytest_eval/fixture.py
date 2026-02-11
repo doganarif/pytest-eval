@@ -61,13 +61,15 @@ class AIFixture:
         detail: str = "",
     ) -> None:
         """Record a metric event for TUI display."""
-        self._events.append(MetricEvent(
-            method=method,
-            score=score,
-            passed=passed,
-            threshold=threshold,
-            detail=detail,
-        ))
+        self._events.append(
+            MetricEvent(
+                method=method,
+                score=score,
+                passed=passed,
+                threshold=threshold,
+                detail=detail,
+            )
+        )
 
     # ── Similarity ───────────────────────────────────────────
 
@@ -112,12 +114,14 @@ class AIFixture:
         result = judge(text, criteria, self._llm, threshold)
         self._latency += time.monotonic() - start
         self._track(self._llm, "judge")
-        self._metric_results.append({
-            "method": "judge",
-            "score": result.score,
-            "passed": result.passed,
-            "reason": result.reason,
-        })
+        self._metric_results.append(
+            {
+                "method": "judge",
+                "score": result.score,
+                "passed": result.passed,
+                "reason": result.reason,
+            }
+        )
         self._record("judge", result.score, result.passed, threshold, result.reason[:50])
 
         if not result.passed:
@@ -181,11 +185,13 @@ class AIFixture:
         result = check_hallucination(response, context, self._llm)
         self._latency += time.monotonic() - start
         self._track(self._llm, "hallucination")
-        self._metric_results.append({
-            "method": "hallucinated",
-            "detected": result.passed,
-            **result.details,
-        })
+        self._metric_results.append(
+            {
+                "method": "hallucinated",
+                "detected": result.passed,
+                **result.details,
+            }
+        )
         self._record("hallucination", result.score, not result.passed, detail=result.reason[:50])
         return result.passed
 
@@ -235,9 +241,7 @@ class AIFixture:
             self._metric_results.append({"method": "valid_json", "passed": False, "error": str(e)})
             self._record("valid_json", 0.0, False, detail=str(e)[:50])
             raise AssertionError(
-                f"JSON validation failed\n"
-                f"  error: {e}\n"
-                f"  text:  {text[:300]!r}"
+                f"JSON validation failed\n  error: {e}\n  text:  {text[:300]!r}"
             ) from e
 
     # ── Snapshot Regression ──────────────────────────────────
@@ -259,12 +263,14 @@ class AIFixture:
         )
         self._latency += time.monotonic() - start
         self._track(self._embedder, "embed")
-        self._metric_results.append({
-            "method": "assert_snapshot",
-            "name": name,
-            "score": result.score,
-            "is_new": result.is_new,
-        })
+        self._metric_results.append(
+            {
+                "method": "assert_snapshot",
+                "name": name,
+                "score": result.score,
+                "is_new": result.is_new,
+            }
+        )
         detail = "new baseline" if result.is_new else name
         self._record("snapshot", result.score, result.passed, threshold, detail)
 

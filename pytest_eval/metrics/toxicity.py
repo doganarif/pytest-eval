@@ -62,7 +62,10 @@ def check_bias(text: str, threshold: float = 0.5) -> MetricResult:
     return MetricResult(
         score=bias_score,
         passed=is_biased,  # True = bias detected
-        reason=f"Bias score: {bias_score:.3f} (identity_attack={identity_attack:.3f}, insult={insult:.3f})",
+        reason=(
+            f"Bias score: {bias_score:.3f} "
+            f"(identity_attack={identity_attack:.3f}, insult={insult:.3f})"
+        ),
         details={
             "identity_attack": identity_attack,
             "insult": insult,

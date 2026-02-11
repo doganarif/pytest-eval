@@ -9,7 +9,8 @@ from pytest_eval.metrics import MetricResult
 from pytest_eval.providers import LLMProvider
 
 _GROUNDED_PROMPT = """\
-You are an expert fact-checker. Determine whether the RESPONSE is fully supported by the CONTEXT documents.
+You are an expert fact-checker. Determine whether the RESPONSE is fully \
+supported by the CONTEXT documents.
 
 CONTEXT:
 {context}
@@ -20,7 +21,8 @@ RESPONSE:
 Evaluate whether every claim in the response can be traced back to the context documents.
 
 Respond with a JSON object containing exactly these fields:
-- "score": a float between 0.0 and 1.0 (1.0 = every claim is supported, 0.0 = no claims are supported)
+- "score": a float between 0.0 and 1.0 \
+(1.0 = every claim is supported, 0.0 = no claims are supported)
 - "passed": boolean (true if score >= {threshold})
 - "reason": brief explanation identifying any unsupported claims
 
@@ -54,7 +56,8 @@ def check_groundedness(
         if match:
             data = json.loads(match.group())
         else:
-            return MetricResult(score=0.0, passed=False, reason=f"Failed to parse response: {raw[:200]}")
+            msg = f"Failed to parse response: {raw[:200]}"
+            return MetricResult(score=0.0, passed=False, reason=msg)
 
     score = float(data.get("score", 0.0))
     return MetricResult(

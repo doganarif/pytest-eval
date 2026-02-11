@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Any, Generator
+from collections.abc import Generator
+from typing import Any
 
 import pytest
 
@@ -12,8 +13,8 @@ from pytest_eval.fixture import AIFixture
 from pytest_eval.report import EvalTestResult, ReportCollector
 from pytest_eval.snapshot import SnapshotStore
 
-
 # ── CLI Options ──────────────────────────────────────────
+
 
 def pytest_addoption(parser: pytest.Parser) -> None:
     group = parser.getgroup("ai", "pytest-eval: LLM testing for humans")
@@ -78,6 +79,7 @@ _pytest_config: pytest.Config | None = None
 
 # ── Plugin setup ─────────────────────────────────────────
 
+
 def pytest_configure(config: pytest.Config) -> None:
     global _pytest_config
     _pytest_config = config
@@ -93,6 +95,7 @@ def pytest_configure(config: pytest.Config) -> None:
 
 # ── Fixture ──────────────────────────────────────────────
 
+
 @pytest.fixture
 def ai(request: pytest.FixtureRequest) -> AIFixture:
     """The pytest-eval AI fixture. Provides all evaluation methods."""
@@ -104,6 +107,7 @@ def ai(request: pytest.FixtureRequest) -> AIFixture:
 
 
 # ── Test result capture ──────────────────────────────────
+
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(
@@ -121,7 +125,6 @@ def pytest_runtest_makereport(
     if fixture is None:
         return
 
-    eval_config: EvalConfig = config.stash[_config_key]
     report_collector: ReportCollector = config.stash[_report_key]
     displays: list[EvalDisplay] = config.stash[_displays_key]
 
@@ -139,19 +142,22 @@ def pytest_runtest_makereport(
     report.eval_display = td  # type: ignore[attr-defined]
 
     # JSON report
-    report_collector.add(EvalTestResult(
-        test_name=item.nodeid,
-        passed=report.passed,
-        metrics=fixture.metric_results,
-        cost=fixture.cost,
-        latency=fixture.latency,
-    ))
+    report_collector.add(
+        EvalTestResult(
+            test_name=item.nodeid,
+            passed=report.passed,
+            metrics=fixture.metric_results,
+            cost=fixture.cost,
+            latency=fixture.latency,
+        )
+    )
 
     # Clear fixture reference for next test
     config.stash[_fixture_key] = None
 
 
 # ── Per-test TUI output ─────────────────────────────────
+
 
 @pytest.hookimpl(trylast=True)
 def pytest_runtest_logreport(report: pytest.TestReport) -> None:
@@ -193,6 +199,7 @@ def _get_terminal_writer(config: Any) -> Any:
 
 
 # ── Session summary ──────────────────────────────────────
+
 
 def pytest_terminal_summary(
     terminalreporter: Any,

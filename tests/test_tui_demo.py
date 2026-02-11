@@ -12,8 +12,8 @@ import pytest
 
 from pytest_eval.metrics import MetricResult
 
-
 # ── Mock providers ───────────────────────────────────────
+
 
 class MockEmbedder:
     """Deterministic mock embeddings for visual testing."""
@@ -28,11 +28,13 @@ class MockEmbedder:
         for text in texts:
             # Produce deterministic embeddings based on text hash
             h = hash(text) & 0xFFFFFF
-            result.append([
-                ((h >> 0) & 0xFF) / 255.0,
-                ((h >> 8) & 0xFF) / 255.0,
-                ((h >> 16) & 0xFF) / 255.0,
-            ])
+            result.append(
+                [
+                    ((h >> 0) & 0xFF) / 255.0,
+                    ((h >> 8) & 0xFF) / 255.0,
+                    ((h >> 16) & 0xFF) / 255.0,
+                ]
+            )
         self._last_cost = 0.0
         return result
 
@@ -58,6 +60,7 @@ class MockLLM:
 
 
 # ── Tests ────────────────────────────────────────────────
+
 
 @pytest.mark.ai
 def test_similarity_pass(ai):

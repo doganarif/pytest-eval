@@ -80,12 +80,14 @@ def test_tui_summary_rendered(pytester):
     )
     result = pytester.runpytest("-v")
     result.assert_outcomes(passed=2)
-    result.stdout.fnmatch_lines([
-        "*pytest-eval*",
-        "*test_json_a*",
-        "*test_json_b*",
-        "*2 tests*2 passed*",
-    ])
+    result.stdout.fnmatch_lines(
+        [
+            "*pytest-eval*",
+            "*test_json_a*",
+            "*test_json_b*",
+            "*2 tests*2 passed*",
+        ]
+    )
 
 
 def test_tui_metric_detail_on_failure(pytester):
@@ -98,6 +100,8 @@ def test_tui_metric_detail_on_failure(pytester):
     )
     result = pytester.runpytest("-v")
     result.assert_outcomes(failed=1)
-    result.stdout.fnmatch_lines([
-        "*valid_json*0.00*",
-    ])
+    result.stdout.fnmatch_lines(
+        [
+            "*valid_json*0.00*",
+        ]
+    )

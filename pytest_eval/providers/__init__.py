@@ -34,7 +34,9 @@ def get_provider(name: str, config: EvalConfig) -> LLMProvider:
         from pytest_eval.providers.local import LocalProvider
 
         return LocalProvider()
-    raise ValueError(f"Unknown provider: {name!r}. Use 'openai', 'anthropic', 'litellm', or 'local'.")
+    raise ValueError(
+        f"Unknown provider: {name!r}. Use 'openai', 'anthropic', 'litellm', or 'local'."
+    )
 
 
 def get_embedding_provider(config: EvalConfig) -> LLMProvider:

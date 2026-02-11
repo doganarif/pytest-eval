@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-import os
 from unittest.mock import MagicMock
 
-from pytest_eval.config import EvalConfig, load_config
+from pytest_eval.config import load_config
 
 
 def test_default_config():

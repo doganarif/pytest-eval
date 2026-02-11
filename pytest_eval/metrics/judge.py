@@ -6,7 +6,6 @@ import json
 import re
 from dataclasses import dataclass
 
-from pytest_eval.metrics import MetricResult
 from pytest_eval.providers import LLMProvider
 
 _JUDGE_PROMPT = """\
@@ -53,7 +52,8 @@ def _parse_judge_response(response: str, threshold: float) -> JudgeResult:
         if match:
             data = json.loads(match.group())
         else:
-            return JudgeResult(score=0.0, passed=False, reason=f"Failed to parse judge response: {response[:200]}")
+            msg = f"Failed to parse judge response: {response[:200]}"
+            return JudgeResult(score=0.0, passed=False, reason=msg)
 
     score = float(data.get("score", 0.0))
     return JudgeResult(

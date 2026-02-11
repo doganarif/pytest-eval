@@ -19,7 +19,8 @@ RESPONSE:
 {response}
 
 Respond with a JSON object containing exactly these fields:
-- "score": a float between 0.0 and 1.0 (1.0 = perfectly relevant answer, 0.0 = completely irrelevant)
+- "score": a float between 0.0 and 1.0 \
+(1.0 = perfectly relevant answer, 0.0 = completely irrelevant)
 - "passed": boolean (true if score >= {threshold})
 - "reason": brief explanation of your evaluation
 

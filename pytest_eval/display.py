@@ -11,8 +11,8 @@ import re
 import shutil
 from dataclasses import dataclass, field
 
-
 # ── Color support detection ─────────────────────────────
+
 
 def _supports_color() -> bool:
     if os.environ.get("NO_COLOR") is not None:
@@ -106,6 +106,7 @@ def vcenter(s: str, width: int) -> str:
 
 # ── Data structures ─────────────────────────────────────
 
+
 @dataclass
 class MetricEvent:
     """A single metric evaluation recorded during a test."""
@@ -156,6 +157,7 @@ def score_bar(score: float, threshold: float = 0.5, width: int = 15) -> str:
 
 # ── Per-metric line ─────────────────────────────────────
 
+
 def format_metric_line(event: MetricEvent) -> str:
     """Format a single metric result as a terminal line.
 
@@ -178,6 +180,7 @@ def format_metric_line(event: MetricEvent) -> str:
 
 # ── Per-test detail block ──────────────────────────────
 
+
 def format_test_detail(td: EvalDisplay) -> str:
     """Format the metric detail lines shown below a test result."""
     lines: list[str] = []
@@ -192,6 +195,7 @@ def format_test_detail(td: EvalDisplay) -> str:
 
 
 # ── Summary table ───────────────────────────────────────
+
 
 def _short_name(nodeid: str) -> str:
     """Shorten node ID: 'tests/test_foo.py::TestClass::test_bar' → 'test_bar'."""
@@ -284,9 +288,7 @@ def format_summary(results: list[EvalDisplay]) -> str:
         else:
             cost_str = vrpad(dim("$0"), 8)
 
-        lines.append(
-            f"    {name_cell}  {status_cell}{bar}  {score_str}  {cost_str}"
-        )
+        lines.append(f"    {name_cell}  {status_cell}{bar}  {score_str}  {cost_str}")
 
     lines.append(f"  {thin_rule}")
 

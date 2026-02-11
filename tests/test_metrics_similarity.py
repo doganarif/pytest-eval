@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import math
-
 from pytest_eval.metrics.similarity import check_similarity, cosine_similarity, similarity_score
 
 
