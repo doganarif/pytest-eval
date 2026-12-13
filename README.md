@@ -1,3 +1,5 @@
+![pytest-eval — Evaluate language models with pytest](https://raw.githubusercontent.com/doganarif/pytest-eval/main/.github/cover.png)
+
 <div align="center">
 
 # pytest-eval
